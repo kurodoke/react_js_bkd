@@ -1,19 +1,61 @@
 import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
+import { CardContent, CardHeader } from "./components/ui/card"
+
+function Nama() {
+  let nama = ["yuli", "agus", "keke", "cece", "dede", "lala", "dio"]
+
+  const listNama = nama.map((n) => <li>{n}</li>)
+
+  return <ul>{listNama}</ul>
+}
+
+function Hello() {
+  const [active, setActive] = useState(false)
+
+  useEffect(() => {
+    if (active) alert("Hello React")
+  }, [active])
+
+  function handleClick() {
+    setActive(!active)
+  }
+
+  return (
+    <Button className="mt-2" onClick={handleClick}>
+      Hello
+    </Button>
+  )
+}
+
+
+function Login({setLogin}){
+  
+  function handleClick(){
+    setLogin(true)
+  }
+
+  return <Button onClick={handleClick}>Login (Klik dulu)</Button>
+}
+
 
 export function App() {
+  const [isLogin, setLogin] = useState(false);
+
   return (
     <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
+      <Login setLogin={setLogin}></Login>
+      {isLogin ? (
+              <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
         <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+          <Nama></Nama>
         </div>
         <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
+          <Hello></Hello>
         </div>
       </div>
+
+      ) : ""}
     </div>
   )
 }
